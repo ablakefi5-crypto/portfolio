@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abla Kefi — Portfolio | E-Business, Développement Web & IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#060c18',
+              900: '#0b1426',
+              800: '#12203b',
+              700: '#1b2f54',
+            },
+            cyanAccent: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+            },
+            emeraldAccent: {
+              400: '#34d399',
+              500: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #060c18;
+      color: #f1f5f9;
+    }
+    .glass-card {
+      background: rgba(18, 32, 59, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cvPrintableArea, #cvPrintableArea * {
+        visibility: visible;
+      }
+      #cvPrintableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanAccent-500 selection:text-midnight-950">
+
+  <!-- Barre de navigation -->
+  <header class="sticky top-0 z-40 bg-midnight-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#accueil" class="flex items-center gap-3 font-bold text-white tracking-tight">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanAccent-400 to-emeraldAccent-400 text-midnight-950 font-extrabold flex items-center justify-center text-sm shadow-md">
+          AK
+        </span>
+        <span class="text-base sm:text-lg">Abla <span class="text-cyanAccent-400">Kefi</span></span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#accueil" class="hover:text-cyanAccent-400 transition-colors">Profil</a>
+        <a href="#projets" class="hover:text-cyanAccent-400 transition-colors">Projets</a>
+        <a href="#competences" class="hover:text-cyanAccent-400 transition-colors">Compétences</a>
+        <a href="#formation" class="hover:text-cyanAccent-400 transition-colors">Formation</a>
+        <a href="#contact" class="hover:text-cyanAccent-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openCvModal()"
+          class="px-3.5 py-2 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-cyanAccent-400/30 text-cyanAccent-400 text-xs sm:text-sm font-semibold transition-colors"
+        >
+          Aperçu CV
+        </button>
+        <a
+          href="cv.pdf"
+          target="_blank"
+          rel="noopener"
+          class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyanAccent-500 to-emeraldAccent-500 hover:opacity-95 text-midnight-950 text-xs sm:text-sm font-bold transition-opacity shadow-sm"
+        >
+          CV (PDF)
+        </a>
+      </div>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        aria-label="Ouvrir le menu"
+        class="md:hidden p-2.5 rounded-xl bg-midnight-900 border border-slate-800 text-slate-200 hover:bg-midnight-800"
+      >
+        <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="md:hidden hidden bg-midnight-900 border-t border-slate-800 px-4 py-3 space-y-1.5 text-sm">
+      <a href="#accueil" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-midnight-800">Profil</a>
+      <a href="#projets" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-midnight-800">Projets Réalisés</a>
+      <a href="#competences" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-midnight-800">Compétences</a>
+      <a href="#formation" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-midnight-800">Formation</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-midnight-800">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button type="button" onclick="openCvModal()" class="flex-1 py-2.5 rounded-xl bg-midnight-800 border border-cyanAccent-400/30 text-cyanAccent-400 font-semibold text-center">
+          Consulter le CV
+        </button>
+        <a href="cv.pdf" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-xl bg-cyanAccent-500 text-midnight-950 font-bold text-center">
+          Télécharger PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Hero / Profil -->
+    <section id="accueil" class="relative overflow-hidden py-14 sm:py-20 border-b border-slate-800/80">
+      <!-- Halo décoratif subtil -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[300px] rounded-full bg-cyanAccent-500/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Colonne Photo & Badges -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center">
+            <div class="relative group">
+              <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 bg-gradient-to-tr from-cyanAccent-400 via-emeraldAccent-400 to-cyanAccent-500 shadow-xl shadow-cyanAccent-500/10">
+                <div class="w-full h-full rounded-full overflow-hidden bg-midnight-900 flex items-center justify-center relative">
+                  <img
+                    id="profilePortraitImg"
+                    src="WhatsApp%20Image%202026-12-10%20at%2010.52.04%20PM_2.jpeg"
+                    alt="Photo de profil d'Abla Kefi"
+                    class="w-full h-full object-cover object-top"
+                    data-fallback-step="0"
+                    onerror="handleProfileImageError(this)"
+                  />
+                  <div id="avatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-midnight-800 to-midnight-950 text-cyanAccent-400">
+                    <span class="text-4xl sm:text-5xl font-extrabold tracking-tight">AK</span>
+                    <span class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Abla Kefi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bouton discret pour tester/apercevoir la photo en local -->
+            <div class="mt-3">
+              <label for="localPhotoInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-midnight-900/90 hover:bg-midnight-800 border border-slate-700/80 text-slate-300 hover:text-cyanAccent-400 text-xs font-medium cursor-pointer transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Tester ma photo en local
+              </label>
+              <input id="localPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event)" />
+            </div>
+
+            <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full bg-midnight-800 border border-slate-700 text-slate-300">Montfleury, Tunis</span>
+              <span class="px-3 py-1 rounded-full bg-midnight-800 border border-slate-700 text-slate-300">AR • FR • EN</span>
+            </div>
+          </div>
+
+          <!-- Colonne Présentation & Actions -->
+          <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanAccent-400/10 border border-cyanAccent-400/30 text-cyanAccent-400 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent-400"></span>
+              Portfolio Académique &amp; Projets Digitaux
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Abla Kefi
+            </h1>
+
+            <p class="text-base sm:text-lg font-semibold text-cyanAccent-400 leading-snug">
+              Étudiante en 2ème année Informatique de Gestion (E-Business) — ESSECT, Tunis
+            </p>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl mx-auto lg:mx-0">
+              Étudiante rigoureuse et dynamique en 2ème année E-Business à l'ESSECT, trilingue (Arabe, Français, Anglais), motivée et créative, alliant développement web, gestion e-commerce, conception d'applications IA et création de contenu digital.
+            </p>
+
+            <!-- Boutons d'action principaux -->
+            <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a
+                href="cv.pdf"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyanAccent-500 to-emeraldAccent-500 hover:opacity-95 text-midnight-950 font-bold text-sm shadow-lg shadow-cyanAccent-500/15 transition-all"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Voir / Télécharger mon CV (PDF)
+              </a>
+
+              <button
+                type="button"
+                onclick="openCvModal()"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
+              >
+                <svg class="w-4 h-4 text-cyanAccent-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Lire le CV sur la page
+              </button>
+
+              <a
+                href="https://github.com/ablakefi5-crypto"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-midnight-900 hover:bg-midnight-800 border border-slate-800 text-slate-200 font-semibold text-sm transition-colors"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+
+            <!-- Coordonnées rapides -->
+            <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+              <a href="mailto:ablakefi5@gmail.com" class="hover:text-cyanAccent-400 transition-colors">ablakefi5@gmail.com</a>
+              <span>•</span>
+              <a href="tel:+21623272786" class="hover:text-cyanAccent-400 transition-colors">+216 23 27 27 86</a>
+              <span>•</span>
+              <span>Montfleury, Tunis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Projets Réalisés -->
+    <section id="projets" class="py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldAccent-400">Réalisations &amp; Travaux</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Projets Réalisés</h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+              Sélection de projets en intelligence artificielle, e-commerce, conception IHM et analyse stratégique de plateformes numériques.
+            </p>
+          </div>
+
+          <!-- Filtres interactifs -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyanAccent-500 text-midnight-950 transition-colors">
+              Tous (4)
+            </button>
+            <button type="button" data-filter="ia" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-midnight-800 text-slate-300 hover:text-white border border-slate-700 transition-colors">
+              IA &amp; Data
+            </button>
+            <button type="button" data-filter="ecommerce" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-midnight-800 text-slate-300 hover:text-white border border-slate-700 transition-colors">
+              E-Commerce &amp; Marketing
+            </button>
+            <button type="button" data-filter="ux" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-midnight-800 text-slate-300 hover:text-white border border-slate-700 transition-colors">
+              IHM &amp; Design
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des 4 projets -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Projet 1 : ConteneurSafe IA -->
+          <article data-category="ia" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emeraldAccent-500/15 text-emeraldAccent-400 border border-emeraldAccent-400/30">
+                  Projet Phare IA
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Agent IA + RAG</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white mb-2">
+                ConteneurSafe IA — Sécurité Portuaire Intelligente
+              </h3>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Conception d'une application IA (approche Agent IA + RAG) détectant la présence humaine dans les conteneurs maritimes après la fin du chargement et avant l'embarquement afin de prévenir les drames humains et guider les secours selon les protocoles portuaires.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">Agent IA</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">RAG</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Capteurs (son, mouvement, thermique)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Méthodologie IA</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <a
+                  href="https://ablakefi5-crypto.github.io/conteneurSafer-AI/"
+                  target="_blank"
+                  rel="noopener"
+                  class="px-3.5 py-2 rounded-xl bg-cyanAccent-500 hover:bg-cyanAccent-400 text-midnight-950 font-bold text-xs transition-colors"
+                >
+                  Voir le site du projet
+                </a>
+                <a
+                  href="https://github.com/ablakefi5-crypto/conteneurSafer-AI"
+                  target="_blank"
+                  rel="noopener"
+                  class="px-3.5 py-2 rounded-xl bg-midnight-900 hover:bg-midnight-800 border border-slate-700 text-slate-200 font-semibold text-xs transition-colors"
+                >
+                  Code GitHub
+                </a>
+              </div>
+              <button
+                type="button"
+                onclick="openProjectModal('conteneursafe')"
+                class="text-xs font-semibold text-emeraldAccent-400 hover:underline py-1"
+              >
+                Détails →
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 2 : DarShop -->
+          <article data-category="ecommerce" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyanAccent-500/15 text-cyanAccent-400 border border-cyanAccent-400/30">
+                  E-Commerce &amp; Branding
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Brand Content Manager</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white mb-2">
+                DarShop — Projet Digital E-Commerce &amp; Stratégie de Marque
+              </h3>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Projet d'équipe visant à relancer les ventes (-30%) et optimiser l'expérience d'achat d'une plateforme e-commerce. Création de contenus visuels engageants, copywriting produit, gestion des réseaux sociaux et cohérence de marque avec une équipe pluridisciplinaire (UI/UX, Data, Cybersécurité, Gestion de projet).
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">Canva</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">CapCut</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">WordPress</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Trello</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Rôle : Brand Content Manager</span>
+              <button
+                type="button"
+                onclick="openProjectModal('darshop')"
+                class="px-3.5 py-2 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-slate-700 text-cyanAccent-400 font-semibold text-xs transition-colors"
+              >
+                Voir les détails
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 3 : InfoLab ESSECT -->
+          <article data-category="ux" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                  Conception IHM &amp; UI/UX
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Binôme • Groupe 4</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white mb-2">
+                InfoLab ESSECT — Conception &amp; Prototypage IHM
+              </h3>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Réalisé en binôme avec Ghofrane Medini : conception complète de l'interface homme-machine (IHM) pour le club universitaire InfoLab ESSECT (fondé en mai 2022) incluant authentification, adhésion avec signature, tri des événements, annuaire des membres par rang, contact et profil utilisateur.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">Justinmind</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">UI/UX Design</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Ergonomie logicielle</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Club InfoLab ESSECT</span>
+              <button
+                type="button"
+                onclick="openProjectModal('infolab')"
+                class="px-3.5 py-2 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-slate-700 text-cyanAccent-400 font-semibold text-xs transition-colors"
+              >
+                Voir les écrans &amp; modules
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 4 : Plateformes Numériques -->
+          <article data-category="ia ecommerce" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  Stratégie &amp; Data Business
+                </span>
+                <span class="text-xs text-slate-400 font-medium">6 Plateformes étudiées</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white mb-2">
+                Étude Comparative des Plateformes Numériques
+              </h3>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Analyse stratégique et économique de 6 géants numériques (Glovo, Spotify, Vinted, Netflix, Etsy, Shein) : modèles multifaces, freemium, économie circulaire C2C, effet réseau des données et mécanismes de monétisation.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-cyanAccent-400">Analyse stratégique</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Benchmark digital</span>
+                <span class="px-2.5 py-1 rounded-lg bg-midnight-950/80 border border-slate-700/80 text-xs text-slate-300">Data-driven business models</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Travail d'équipe • ESSECT</span>
+              <button
+                type="button"
+                onclick="openProjectModal('plateformes')"
+                class="px-3.5 py-2 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-slate-700 text-cyanAccent-400 font-semibold text-xs transition-colors"
+              >
+                Voir l'analyse
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences" class="py-16 sm:py-20 border-b border-slate-800/80 bg-midnight-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyanAccent-400">Savoir-faire &amp; Outils</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Compétences</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Bloc 1 -->
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-cyanAccent-500/15 text-cyanAccent-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-white text-base">Techniques &amp; Web</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">HTML5</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">CSS3</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">C</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">C#</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Java</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Oracle SQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Algorithmique &amp; Structures de données</span>
+            </div>
+          </div>
+
+          <!-- Bloc 2 -->
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-emeraldAccent-500/15 text-emeraldAccent-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-white text-base">Design, E-Commerce &amp; Outils</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Canva</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">CapCut</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">WordPress</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Justinmind (Prototypage IHM)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Microsoft Office (Excel, Word, PowerPoint)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Trello</span>
+            </div>
+          </div>
+
+          <!-- Bloc 3 -->
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-white text-base">Langues</h3>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="p-2.5 rounded-xl bg-midnight-950/80 border border-slate-800">
+                <span class="font-bold text-white block">Arabe</span>
+                Langue maternelle
+              </li>
+              <li class="p-2.5 rounded-xl bg-midnight-950/80 border border-slate-800">
+                <span class="font-bold text-white block">Français</span>
+                Courant / Niveau universitaire
+              </li>
+              <li class="p-2.5 rounded-xl bg-midnight-950/80 border border-slate-800">
+                <span class="font-bold text-white block">Anglais</span>
+                Courant (expression orale et compréhension)
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bloc 4 -->
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-white text-base">Soft Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Créativité</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Communication &amp; Storytelling</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Écoute active</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Travail d'équipe</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Autonomie</span>
+              <span class="px-2.5 py-1 rounded-lg bg-midnight-950 text-xs text-slate-200 border border-slate-800">Adaptabilité rapide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Parcours Académique -->
+    <section id="formation" class="py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldAccent-400">Études &amp; Diplômes</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Parcours Académique</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emeraldAccent-500/15 text-emeraldAccent-400 border border-emeraldAccent-400/30 mb-2">
+                2026 – Présent
+              </span>
+              <h3 class="text-lg font-bold text-white">2ème année Licence en Informatique de Gestion (Spécialité E-Business)</h3>
+              <p class="text-sm text-slate-300 mt-1">ESSECT, Tunis — 1ère année validée</p>
+            </div>
+            <span class="text-xs font-semibold text-cyanAccent-400 shrink-0">En cours</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyanAccent-500/15 text-cyanAccent-400 border border-cyanAccent-400/30 mb-2">
+                2025 – 2026
+              </span>
+              <h3 class="text-lg font-bold text-white">1ère année Licence en Informatique de Gestion (E-Business)</h3>
+              <p class="text-sm text-slate-300 mt-1">ESSECT, Tunis</p>
+            </div>
+            <span class="text-xs font-semibold text-emeraldAccent-400 shrink-0">Validée</span>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-700/60 text-slate-200 border border-slate-600 mb-2">
+                2024 – 2025
+              </span>
+              <h3 class="text-lg font-bold text-white">Baccalauréat Économie et Gestion</h3>
+              <p class="text-sm text-slate-300 mt-1">Lycée Rue de Russie, Tunis</p>
+            </div>
+            <span class="text-xs font-semibold text-slate-300 shrink-0">Diplôme obtenu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-16 sm:py-20 bg-midnight-900/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-cyanAccent-400">Restons en contact</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Collaborons sur vos projets E-Business &amp; Web</h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Disponible pour échanger autour de projets digitaux, e-commerce, conception IHM ou applications intelligentes.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                <a href="mailto:ablakefi5@gmail.com" class="p-3.5 rounded-xl bg-midnight-950/90 border border-slate-800 hover:border-cyanAccent-400/50 transition-colors">
+                  <span class="text-xs text-slate-400 block">Email</span>
+                  <span class="font-semibold text-white">ablakefi5@gmail.com</span>
+                </a>
+                <a href="tel:+21623272786" class="p-3.5 rounded-xl bg-midnight-950/90 border border-slate-800 hover:border-cyanAccent-400/50 transition-colors">
+                  <span class="text-xs text-slate-400 block">Téléphone</span>
+                  <span class="font-semibold text-white">+216 23 27 27 86</span>
+                </a>
+                <div class="p-3.5 rounded-xl bg-midnight-950/90 border border-slate-800">
+                  <span class="text-xs text-slate-400 block">Localisation</span>
+                  <span class="font-semibold text-white">Montfleury, Tunis</span>
+                </div>
+                <a href="https://github.com/ablakefi5-crypto" target="_blank" rel="noopener" class="p-3.5 rounded-xl bg-midnight-950/90 border border-slate-800 hover:border-cyanAccent-400/50 transition-colors">
+                  <span class="text-xs text-slate-400 block">Profil GitHub</span>
+                  <span class="font-semibold text-cyanAccent-400">github.com/ablakefi5-crypto</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="w-full py-3.5 px-5 rounded-xl bg-cyanAccent-500 hover:bg-cyanAccent-400 text-midnight-950 font-bold text-sm transition-colors"
+              >
+                Copier mon adresse email
+              </button>
+              <a
+                href="cv.pdf"
+                target="_blank"
+                rel="noopener"
+                class="w-full py-3.5 px-5 rounded-xl bg-midnight-800 hover:bg-midnight-700 border border-slate-700 text-white font-semibold text-sm text-center transition-colors"
+              >
+                Ouvrir mon CV (PDF)
+              </a>
+              <p id="copyFeedback" class="text-center text-xs text-emeraldAccent-400 hidden">
+                Adresse email copiée dans le presse-papiers !
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto px-4">
+      © 2026 Abla Kefi — Portfolio E-Business &amp; Développement Web • ESSECT, Tunis
+    </div>
+  </footer>
+
+  <!-- Modale Détails Projet -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="bg-midnight-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modalProjectTag" class="text-xs font-bold uppercase tracking-wider text-cyanAccent-400"></span>
+          <h3 id="modalProjectTitle" class="text-xl font-bold text-white mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="Fermer la fenêtre" class="p-2 rounded-xl bg-midnight-800 text-slate-300 hover:text-white">
+          ✕
+        </button>
+      </div>
+      <div id="modalProjectBody" class="text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+      <div id="modalProjectLinks" class="pt-3 border-t border-slate-800 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Modale Aperçu Complet du CV -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cvModalHeading">
+    <div class="bg-midnight-900 border border-slate-700 rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <h3 id="cvModalHeading" class="text-lg sm:text-xl font-bold text-white">Curriculum Vitae — Abla Kefi</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emeraldAccent-500 text-midnight-950 font-bold text-xs">
+            Imprimer / Sauvegarder PDF
+          </button>
+          <a href="cv.pdf" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-cyanAccent-500 text-midnight-950 font-bold text-xs">
+            Fichier cv.pdf
+          </a>
+          <button type="button" onclick="closeCvModal()" aria-label="Fermer le CV" class="p-2 rounded-xl bg-midnight-800 text-slate-300 hover:text-white">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="cvPrintableArea" class="bg-white text-slate-900 rounded-xl p-6 sm:p-8 space-y-5 text-sm">
+        <div class="border-b-2 border-slate-900 pb-4">
+          <h4 class="text-2xl font-extrabold tracking-tight text-slate-950">ABLA KEFI</h4>
+          <p class="text-slate-600 font-medium mt-1">
+            Email : ablakefi5@gmail.com | Téléphone : +216 23 27 27 86 | Adresse : Montfleury, Tunis
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">Profil</h5>
+          <p class="text-slate-700 leading-relaxed">
+            Étudiante rigoureuse et dynamique en 2ème année de Licence en Informatique de Gestion (spécialité E-Business) à l'ESSECT, dotée d'un profil trilingue (Arabe, Français, Anglais). Motivée, proactive et créative, souhaitant mettre ses compétences techniques, digitales et relationnelles au service de projets web, e-commerce et IA.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">Compétences Techniques &amp; Outils</h5>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>Langages :</strong> C, C#, Java, Oracle SQL</li>
+              <li><strong>Web :</strong> HTML5, CSS3, JavaScript</li>
+              <li><strong>Design &amp; Digital :</strong> Canva, CapCut, WordPress, Justinmind, Trello</li>
+              <li><strong>Bureautique :</strong> Microsoft Office (Excel, Word, PowerPoint), structures de données</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">Langues &amp; Soft Skills</h5>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>Arabe :</strong> Langue maternelle</li>
+              <li><strong>Français :</strong> Courant / Niveau universitaire</li>
+              <li><strong>Anglais :</strong> Courant (oral et compréhension)</li>
+              <li><strong>Atouts :</strong> Créativité, communication, écoute active, travail d'équipe, autonomie, adaptabilité</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">Projets Académiques — ESSECT, Tunis</h5>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            <li><strong>ConteneurSafe IA :</strong> Conception d'une application IA (Agent IA + RAG) pour la sécurité portuaire et la détection post-chargement.</li>
+            <li><strong>DarShop E-Commerce :</strong> Brand Content Manager — création de contenu visuel, copywriting et stratégie réseaux sociaux.</li>
+            <li><strong>InfoLab ESSECT (IHM) :</strong> Prototypage complet d'une application club sous Justinmind (authentification, adhésion, événements, membres).</li>
+            <li><strong>Étude des Plateformes Numériques :</strong> Benchmark stratégique de Glovo, Spotify, Vinted, Netflix, Etsy et Shein.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1.5">Formation</h5>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            <li><strong>2026 – Présent :</strong> 2ème année Licence en Informatique de Gestion (E-Business) — ESSECT, Tunis (1ère année validée)</li>
+            <li><strong>2025 – 2026 :</strong> 1ère année Licence en Informatique de Gestion (E-Business) — ESSECT, Tunis</li>
+            <li><strong>2024 – 2025 :</strong> Baccalauréat Économie et Gestion — Lycée Rue de Russie, Tunis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Gestion intelligente du chargement de la photo de profil (fichier exact -> photo.jpg -> initiales AK)
+    function handleProfileImageError(img) {
+      const step = parseInt(img.getAttribute('data-fallback-step') || '0', 10);
+      if (step === 0) {
+        img.setAttribute('data-fallback-step', '1');
+        img.src = 'photo.jpg';
+      } else {
+        img.style.display = 'none';
+        const fallback = document.getElementById('avatarFallback');
+        if (fallback) fallback.classList.remove('hidden');
+      }
+    }
+
+    // Prévisualisation locale immédiate de la photo sélectionnée par l'utilisateur
+    function previewLocalPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('profilePortraitImg');
+      const fallback = document.getElementById('avatarFallback');
+      const objectUrl = URL.createObjectURL(file);
+      img.src = objectUrl;
+      img.style.display = 'block';
+      if (fallback) fallback.classList.add('hidden');
+    }
+
+    // Données détaillées des projets pour la modale
+    const projectsData = {
+      conteneursafe: {
+        tag: 'Projet Phare IA • Agent IA + RAG',
+        title: 'ConteneurSafe IA — Sécurité Portuaire Intelligente',
+        body: `
+          <p><strong>Objectif :</strong> Détecter la présence humaine cachée à l'intérieur des conteneurs maritimes une fois le chargement terminé et avant l'embarquement sur le navire.</p>
+          <p><strong>Architecture :</strong> Combinaison d'un <strong>Agent IA</strong> (qui qualifie l'urgence de l'anomalie et route l'alerte) et d'un système <strong>RAG</strong> (qui interroge le manifeste de marchandises et les procédures de sécurité portuaire).</p>
+          <p><strong>Points forts :</strong> Réduction des fausses alertes grâce au croisement multi-capteurs (son, mouvement, thermique, CO₂) avec le type de fret, scénario opérationnel complet (Conteneur CNT-4082, Zone B3) et validation humaine obligatoire.</p>
+        `,
+        links: `
+          <a href="https://ablakefi5-crypto.github.io/conteneurSafer-AI/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-cyanAccent-500 text-midnight-950 font-bold text-xs">Ouvrir le site du projet</a>
+          <a href="https://github.com/ablakefi5-crypto/conteneurSafer-AI" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-midnight-800 border border-slate-700 text-white font-semibold text-xs">Voir sur GitHub</a>
+        `
+      },
+      darshop: {
+        tag: 'Projet Digital E-Commerce',
+        title: 'DarShop — Stratégie de Marque & Relance des Ventes',
+        body: `
+          <p><strong>Contexte :</strong> Projet d'équipe visant à inverser une baisse des ventes (-30%) et fluidifier l'expérience d'achat en ligne.</p>
+          <p><strong>Mon rôle (Brand Content Manager) :</strong> Création de visuels promotionnels engageants, rédaction de fiches produits (copywriting), animation des réseaux sociaux et maintien de l'identité de marque.</p>
+          <p><strong>Collaboration pluridisciplinaire :</strong> Travail coordonné avec UI/UX Designer (Figma), Data Analyst (Python/SQL/Power BI), Administrateur Cybersécurité et Chef de projet Agile (Trello).</p>
+        `,
+        links: `<span class="text-xs text-slate-400">Outils : Canva, CapCut, WordPress, Trello</span>`
+      },
+      infolab: {
+        tag: 'Projet CC IHM • Binôme Groupe 4',
+        title: 'InfoLab ESSECT — Prototypage d’Application Club',
+        body: `
+          <p><strong>Réalisation :</strong> Conçu en binôme avec Ghofrane Medini pour le club universitaire InfoLab ESSECT (fondé en mai 2022).</p>
+          <p><strong>Fonctionnalités prototypées sous Justinmind :</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Écrans d'authentification (Sign In, Create Account, Forgot Password).</li>
+            <li>Formulaire d'adhésion (Membership Application) avec statut Student/Professional et signature intégrée.</li>
+            <li>Navigation complète : Home, Events (tri Most Recent / Earliest), Members (recherche par rang comme Deputy Heads), Contact Us (Instagram, Facebook, Email) et Account.</li>
+          </ul>
+        `,
+        links: `<span class="text-xs text-slate-400">Outil principal : Justinmind • Ergonomie IHM</span>`
+      },
+      plateformes: {
+        tag: 'Analyse Stratégique & Modèles Économiques',
+        title: 'Étude Comparative des Plateformes Numériques',
+        body: `
+          <p><strong>Équipe :</strong> Abla Kefi, Ines Touil, Mariem Ayadi, Ranim Ben Achour, Islem Khalfallah et Ichrak Dridi.</p>
+          <p><strong>Plateformes analysées :</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Glovo :</strong> Marketplace à trois faces (clients, commerces, livreurs) et quick-commerce (&lt;30 min).</li>
+            <li><strong>Spotify :</strong> Modèle freemium (88% abonnements, 12% pub) et cercle vertueux de recommandation par la donnée.</li>
+            <li><strong>Vinted :</strong> Plateforme C2C de seconde main avec 0€ de frais vendeur et monétisation sur la protection acheteur.</li>
+            <li><strong>Netflix :</strong> Abonnements mensuels finançant des productions originales guidées par l'analyse d'audience.</li>
+            <li><strong>Etsy &amp; Shein :</strong> Économie des créateurs à la commission vs ultra-fast fashion pilotée par la demande en temps réel.</li>
+          </ul>
+        `,
+        links: `<span class="text-xs text-slate-400">Compétences : Benchmark digital, Analyse de revenus, Effets de réseau</span>`
+      }
+    };
+
+    function openProjectModal(key) {
+      const data = projectsData[key];
+      if (!data) return;
+      document.getElementById('modalProjectTag').textContent = data.tag;
+      document.getElementById('modalProjectTitle').textContent = data.title;
+      document.getElementById('modalProjectBody').innerHTML = data.body;
+      document.getElementById('modalProjectLinks').innerHTML = data.links;
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Fermeture des modales au clic sur l'arrière-plan ou touche Échap
+    document.getElementById('projectModal').addEventListener('click', function (e) {
+      if (e.target === this) closeProjectModal();
+    });
+    document.getElementById('cvModal').addEventListener('click', function (e) {
+      if (e.target === this) closeCvModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCvModal();
+      }
+    });
+
+    // Filtrage interactif des projets
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(function (b) {
+          b.classList.remove('bg-cyanAccent-500', 'text-midnight-950');
+          b.classList.add('bg-midnight-800', 'text-slate-300', 'border', 'border-slate-700');
+        });
+        btn.classList.add('bg-cyanAccent-500', 'text-midnight-950');
+        btn.classList.remove('bg-midnight-800', 'text-slate-300', 'border', 'border-slate-700');
+
+        projectCards.forEach(function (card) {
+          const categories = card.getAttribute('data-category') || '';
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copie de l'adresse email compatible iframe
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'ablakefi5@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copyFeedback');
+        feedback.classList.remove('hidden');
+        setTimeout(function () {
+          feedback.classList.add('hidden');
+        }, 3000);
+      } catch (err) {
+        // Silencieux en cas de restriction navigateur
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Menu mobile
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    mobileBtn.addEventListener('click', function () {
+      const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
